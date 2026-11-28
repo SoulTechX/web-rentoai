@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X, ArrowUpRight, ArrowRight } from "lucide-react";
@@ -9,8 +9,8 @@ import { BRAND } from "@/lib/constants";
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const lastScrollYRef = useRef(0);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,17 +23,17 @@ export default function Header() {
 
       if (currentScrollY < 80) {
         setIsVisible(true);
-      } else if (currentScrollY > lastScrollY && currentScrollY > 160) {
+      } else if (currentScrollY > lastScrollYRef.current && currentScrollY > 160) {
         setIsVisible(false);
       } else {
         setIsVisible(true);
       }
-      setLastScrollY(currentScrollY);
+      lastScrollYRef.current = currentScrollY;
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+  }, []);
 
   const links = [
     { label: "Mercado", href: "#problema" },
@@ -52,7 +52,7 @@ export default function Header() {
   return (
     <header
       className={`sticky top-0 z-50 transition-transform duration-300 bg-[#06080B]/85 backdrop-blur-xl border-b border-white/[0.06] ${
-        isVisible ? "translate-y-0" : "-translate-y-full"
+        isVisible || mobileOpen ? "translate-y-0" : "-translate-y-full"
       }`}
       style={{ transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)" }}
     >
@@ -81,7 +81,10 @@ export default function Header() {
         </Link>
 
         {/* Minimal Strata-style center navigation */}
-        <nav className="hidden lg:flex items-center gap-7 text-[13px] font-normal text-slate-400">
+        <nav
+          aria-label="Navegación principal"
+          className="hidden lg:flex items-center gap-7 text-[13px] font-normal text-slate-400"
+        >
           {links.map((item) => (
             <a
               key={item.href}
@@ -118,7 +121,9 @@ export default function Header() {
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
           className="lg:hidden p-2 text-slate-300 hover:text-white focus:outline-none"
-          aria-label="Abrir menú"
+          aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-nav-drawer"
         >
           {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -126,7 +131,10 @@ export default function Header() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#080B10]/98 backdrop-blur-xl border-b border-white/10 px-6 py-6 space-y-4">
+        <div
+          id="mobile-nav-drawer"
+          className="lg:hidden bg-[#080B10]/98 backdrop-blur-xl border-b border-white/10 px-6 py-6 space-y-4"
+        >
           <div className="flex flex-col space-y-2.5">
             {links.map((item) => (
               <a

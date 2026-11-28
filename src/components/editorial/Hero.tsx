@@ -51,7 +51,7 @@ export default function Hero() {
       href: "#problema",
       icon: Moon,
       accent: "text-[#E5A93C]",
-      layerIdx: 1,
+      layerIdx: 0,
       hasSparkline: false,
     },
     {
@@ -62,7 +62,7 @@ export default function Hero() {
       href: "#capas",
       icon: ShieldCheck,
       accent: "text-emerald-400",
-      layerIdx: 2,
+      layerIdx: 0,
       hasSparkline: false,
     },
     {
@@ -73,7 +73,7 @@ export default function Hero() {
       href: "#simulador",
       icon: Sparkles,
       accent: "text-[#67E8F9]",
-      layerIdx: 3,
+      layerIdx: 0,
       hasSparkline: true,
     },
   ];
@@ -183,6 +183,8 @@ export default function Hero() {
                         href={card.href}
                         onMouseEnter={() => setHoveredLayer(card.layerIdx)}
                         onMouseLeave={() => setHoveredLayer(null)}
+                        onFocus={() => setHoveredLayer(card.layerIdx)}
+                        onBlur={() => setHoveredLayer(null)}
                         className="strata-vault-card p-5 sm:p-6 flex flex-col justify-between min-h-[168px] group relative overflow-hidden"
                       >
                         <div className="flex items-center justify-between">
@@ -190,7 +192,7 @@ export default function Hero() {
                             <Icon className={`w-4 h-4 ${card.accent}`} />
                           </div>
                           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] text-slate-300 group-hover:border-[#00B7D1]/40 group-hover:text-white transition-colors">
-                            <span>Ver capa</span>
+                            <span>Explorar</span>
                             <ArrowUpRight className="w-3 h-3 opacity-75" />
                           </span>
                         </div>
@@ -215,6 +217,7 @@ export default function Hero() {
                         {card.hasSparkline && (
                           <svg
                             viewBox="0 0 120 36"
+                            aria-hidden="true"
                             className="pointer-events-none absolute bottom-3 right-4 w-24 h-8 opacity-45 group-hover:opacity-80 transition-opacity"
                             fill="none"
                           >
@@ -232,7 +235,7 @@ export default function Hero() {
                 </div>
               </div>
 
-              <p className="text-[11px] text-slate-500 pl-2 font-sans">
+              <p className="text-[11px] text-slate-400 pl-2 font-sans">
                 Métricas auditadas sobre diagnóstico inmobiliario argentino · Setup llave en mano en 15 días.
               </p>
             </div>
@@ -280,7 +283,7 @@ export default function Hero() {
                 })}
               </div>
 
-              <span className="mt-3 text-[10px] font-mono-tech text-slate-500 uppercase tracking-widest text-center">
+              <span className="mt-3 text-[10px] font-mono-tech text-slate-400 uppercase tracking-widest text-center">
                 Núcleo Agéntico de 4 Capas · RentoAI Oficial
               </span>
             </div>

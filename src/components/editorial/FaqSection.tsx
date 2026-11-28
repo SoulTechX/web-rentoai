@@ -77,7 +77,7 @@ export default function FaqSection() {
 
             return (
               <div
-                key={idx}
+                key={faq.question}
                 className={`strata-vault-card overflow-hidden ${
                   isOpen ? "border-[#00B7D1]/45" : ""
                 }`}

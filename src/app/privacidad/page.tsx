@@ -1,6 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ShieldCheck, Lock, ExternalLink } from "lucide-react";
+import { ArrowLeft, ShieldCheck, ExternalLink } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Política de Privacidad y Ley 25.326 | RentoAI",
+  description:
+    "Política de privacidad y protección de datos personales de RentoAI by BALUMTech conforme a la Ley Nacional Nº 25.326 y la AAIP en Argentina.",
+  alternates: {
+    canonical: "https://www.rentoai.com.ar/privacidad",
+  },
+};
 
 export default function PrivacidadPage() {
   return (
@@ -32,7 +42,7 @@ export default function PrivacidadPage() {
           <h1 className="text-3xl sm:text-4xl font-display font-semibold text-white mt-2">
             Política de Privacidad y Protección de Datos Personales
           </h1>
-          <p className="text-xs text-slate-500 font-mono-tech mt-2">
+          <p className="text-xs text-slate-400 font-mono-tech mt-2">
             Conforme a la Ley Nacional Nº 25.326 (Habeas Data) y normativas de la Agencia de Acceso a la Información Pública (AAIP) · BALUMTech
           </p>
         </div>

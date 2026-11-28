@@ -152,7 +152,7 @@ export const PLANS: PlanItem[] = [
       "Enfocado en potenciar la comercialización de propiedades, captar tasaciones prioritarias y blindar la respuesta rápida en WhatsApp, Instagram y Facebook.",
     isPopular: false,
     features: [
-      "Orquestador de 3 capas (WhatsApp, Instagram, FB)",
+      "Orquestador omnicanal (WhatsApp, Instagram y Facebook)",
       "Atención agéntica 24/7 con respuesta en < 4 seg",
       "Sincronización cada 15m con Meta Commerce Manager",
       "Módulo Ventas con tolerancia de precio (+10%)",

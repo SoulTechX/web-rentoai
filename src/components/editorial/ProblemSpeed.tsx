@@ -73,7 +73,7 @@ export default function ProblemSpeed() {
   const chartRef = useRef<HTMLDivElement | null>(null);
   const [hasTriggered, setHasTriggered] = useState(false);
   const [replayKey, setReplayKey] = useState(0);
-  const [pillarProgress, setPillarProgress] = useState<number[]>([0, 0, 0, 0]);
+  const [pillarProgress, setPillarProgress] = useState<number[]>([1, 1, 1, 1]);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   // Trigger when scrolled into view
@@ -297,9 +297,25 @@ export default function ProblemSpeed() {
                     return (
                       <g
                         key={p.id}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={p.detailText}
+                        onClick={() =>
+                          setHoveredIdx((prev) => (prev === idx ? null : idx))
+                        }
+                        onFocus={() => setHoveredIdx(idx)}
+                        onBlur={() => setHoveredIdx(null)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            setHoveredIdx((prev) =>
+                              prev === idx ? null : idx
+                            );
+                          }
+                        }}
                         onMouseEnter={() => setHoveredIdx(idx)}
                         onMouseLeave={() => setHoveredIdx(null)}
-                        className="cursor-pointer"
+                        className="cursor-pointer focus:outline-none"
                         style={{
                           opacity:
                             hoveredIdx !== null && !isHovered ? 0.55 : 1,
@@ -383,7 +399,7 @@ export default function ProblemSpeed() {
                           y={labelAnchorY + 9}
                           textAnchor="middle"
                           fill={p.subColor}
-                          fontSize="8.5"
+                          fontSize="9.5"
                         >
                           {p.subLabel}
                         </text>
@@ -464,7 +480,7 @@ export default function ProblemSpeed() {
               </p>
             </div>
 
-            <div className="pt-5 text-[11px] font-mono-tech text-slate-500">
+            <div className="pt-5 text-[11px] font-mono-tech text-slate-400">
               Fuente: Diagnóstico Operativo RentoAI · Auditado por BALUMTech en Argentina.
             </div>
           </div>

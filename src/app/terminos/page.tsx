@@ -1,6 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Términos y Condiciones | RentoAI",
+  description:
+    "Términos y condiciones de uso de RentoAI by BALUMTech para inmobiliarias: alcance, DNU 70/2023, facturación ARCA y propiedad exclusiva de datos.",
+  alternates: {
+    canonical: "https://www.rentoai.com.ar/terminos",
+  },
+};
 
 export default function TerminosPage() {
   return (
@@ -32,7 +42,7 @@ export default function TerminosPage() {
           <h1 className="text-3xl sm:text-4xl font-display font-semibold text-white mt-2">
             Términos y Condiciones de Uso
           </h1>
-          <p className="text-xs text-slate-500 font-mono-tech mt-2">
+          <p className="text-xs text-slate-400 font-mono-tech mt-2">
             Última actualización: Noviembre 2026 · Desarrollado por BALUMTech
           </p>
         </div>
@@ -61,7 +71,7 @@ export default function TerminosPage() {
             <h2 className="text-lg font-bold text-white">3. Marco Normativo DNU 70/2023</h2>
             <p>
               Las respuestas, protocolos y categorizaciones del Módulo Soporte de RentoAI se encuentran
-              calibradas bajo el régimen de locaciones establecido en el <strong>DNU 70/2023</strong> de la
+              calibrados bajo el régimen de locaciones establecido en el <strong>DNU 70/2023</strong> de la
               República Argentina. RentoAI está programado expresamente para abstenerse de brindar instrucciones
               caseras de reparación ante siniestros de infraestructura (gas, electricidad, agua) a efectos de
               evitar responsabilidad civil y salvaguardar la integridad de las partes.

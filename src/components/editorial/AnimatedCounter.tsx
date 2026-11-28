@@ -19,12 +19,12 @@ export default function AnimatedCounter({
   decimals = 0,
   className = "",
 }: AnimatedCounterProps) {
-  const [count, setCount] = useState(0);
+  // Inicializa con el valor final para que el HTML estático muestre métricas reales a crawlers.
+  const [count, setCount] = useState(end);
   const [hasAnimated, setHasAnimated] = useState(false);
   const elementRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    // Check prefers-reduced-motion
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setCount(end);
       return;
@@ -36,14 +36,13 @@ export default function AnimatedCounter({
         if (entry.isIntersecting && !hasAnimated) {
           setHasAnimated(true);
           let startTimestamp: number | null = null;
+          setCount(0);
 
           const step = (timestamp: number) => {
             if (!startTimestamp) startTimestamp = timestamp;
             const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-            // Ease out cubic
             const easeProgress = 1 - Math.pow(1 - progress, 3);
-            const currentVal = easeProgress * end;
-            setCount(currentVal);
+            setCount(easeProgress * end);
 
             if (progress < 1) {
               window.requestAnimationFrame(step);

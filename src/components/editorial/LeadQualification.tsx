@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import {
   CheckCheck,
@@ -284,8 +284,19 @@ export default function LeadQualification() {
   const [replayTick, setReplayTick] = useState(0);
 
   const activeScenario = CRITERIA_SCENARIOS[activeIdx];
+  const threadRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) {
+      setIsTyping(false);
+      setVisibleCount(activeScenario.messages.length);
+      return;
+    }
+
     setVisibleCount(1);
     setIsTyping(false);
 
@@ -304,7 +315,13 @@ export default function LeadQualification() {
     return () => {
       [t1, t2, t3, t4, t5].forEach(clearTimeout);
     };
-  }, [activeIdx, replayTick]);
+  }, [activeIdx, replayTick, activeScenario.messages.length]);
+
+  useEffect(() => {
+    if (threadRef.current) {
+      threadRef.current.scrollTop = threadRef.current.scrollHeight;
+    }
+  }, [visibleCount, isTyping]);
 
   return (
     <section
@@ -397,7 +414,7 @@ export default function LeadQualification() {
                 <span>{activeScenario.crmDispatch}</span>
               </div>
               <span className="text-[10px] font-mono-tech text-emerald-400 uppercase tracking-wider shrink-0">
-                ● Latencia &lt; 400ms
+                ● Respuesta &lt; 4s
               </span>
             </div>
           </div>
@@ -405,13 +422,13 @@ export default function LeadQualification() {
           {/* RIGHT: Sticky Realistic WhatsApp Phone Simulator */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col items-center">
             {/* Quick Top Switcher + Replay */}
-            <div className="w-full max-w-[370px] mb-3 flex items-center justify-between gap-1 bg-[#090D14] p-1.5 rounded-full border border-white/10 text-[10px] font-mono-tech">
-              {CRITERIA_SCENARIOS.slice(0, 3).map((sc, idx) => (
+            <div className="w-full max-w-[370px] mb-3 flex flex-wrap items-center justify-between gap-1 bg-[#090D14] p-1.5 rounded-2xl border border-white/10 text-[10px] font-mono-tech">
+              {CRITERIA_SCENARIOS.map((sc, idx) => (
                 <button
                   key={sc.id}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`flex-1 py-1.5 px-2 rounded-full text-center transition-all truncate ${
+                  className={`py-1.5 px-2.5 rounded-full text-center transition-all truncate ${
                     activeIdx === idx
                       ? "bg-[#00B7D1]/25 text-[#67E8F9] border border-[#00B7D1]/50 font-semibold"
                       : "text-slate-400 hover:text-white"
@@ -423,7 +440,7 @@ export default function LeadQualification() {
               <button
                 type="button"
                 onClick={() => setReplayTick((t) => t + 1)}
-                className="p-1.5 rounded-full text-slate-400 hover:text-[#67E8F9] transition-colors"
+                className="p-1.5 rounded-full text-slate-400 hover:text-[#67E8F9] transition-colors ml-auto"
                 title="Repetir conversación"
                 aria-label="Repetir conversación"
               >
@@ -442,7 +459,7 @@ export default function LeadQualification() {
               <div className="rounded-[33px] bg-[#080C12] border border-white/[0.08] overflow-hidden flex flex-col">
                 {/* Status Bar & Dynamic Island */}
                 <div className="bg-[#0B1018] px-6 py-2 flex items-center justify-between text-[10px] font-mono-tech text-slate-400 border-b border-white/[0.05]">
-                  <span>22:41</span>
+                  <span>{activeScenario.messages[0]?.time ?? "22:41"}</span>
                   <div className="w-16 h-4 bg-black rounded-full mx-auto border border-white/[0.05]" />
                   <span>5G · 100%</span>
                 </div>
@@ -472,7 +489,10 @@ export default function LeadQualification() {
                 </div>
 
                 {/* Chat Thread */}
-                <div className="p-3.5 space-y-2.5 bg-[#06090F] min-h-[430px] max-h-[450px] overflow-y-auto text-[12px] flex flex-col justify-end">
+                <div
+                  ref={threadRef}
+                  className="p-3.5 space-y-2.5 bg-[#06090F] min-h-[430px] max-h-[450px] overflow-y-auto text-[12px] flex flex-col justify-end"
+                >
                   {activeScenario.messages
                     .slice(0, visibleCount)
                     .map((msg, mIdx) => {

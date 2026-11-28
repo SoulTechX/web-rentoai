@@ -39,7 +39,7 @@ export default function SecurityPrivacy() {
           setHasTriggered(true);
         }
       },
-      { threshold: 0.18 }
+      { threshold: 0.08 }
     );
 
     obs.observe(el);
@@ -378,7 +378,7 @@ export default function SecurityPrivacy() {
               <div className="flex items-center justify-between text-[9.5px] font-mono-tech text-emerald-300/90 mb-3">
                 <span className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  {p2 < 0.99 ? "AUTENTICANDO CAPAS..." : " ACCESO ENCAPSULADO"}
+                  {p2 < 0.99 ? "AUTENTICANDO CAPAS..." : "ACCESO ENCAPSULADO"}
                 </span>
                 <span>{Math.round(p2 * 100)}%</span>
               </div>
@@ -452,7 +452,7 @@ export default function SecurityPrivacy() {
               <div className="flex items-center justify-between text-[9.5px] font-mono-tech text-emerald-300/90 mb-3">
                 <span className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#00B7D1] animate-pulse" />
-                  {p3 < 0.99 ? "CONECTANDO NODOS..." : "4 CANALES EN LÍNEA"}
+                  {p3 < 0.99 ? "CONECTANDO NODOS..." : "4 INTEGRACIONES EN LÍNEA"}
                 </span>
                 <span>{Math.round(p3 * 100)}%</span>
               </div>
@@ -470,6 +470,7 @@ export default function SecurityPrivacy() {
             <div className="mt-6 relative h-32 flex items-center justify-center">
               <svg
                 viewBox="0 0 220 120"
+                aria-hidden="true"
                 className="absolute inset-0 w-full h-full pointer-events-none"
                 fill="none"
               >
@@ -521,6 +522,11 @@ export default function SecurityPrivacy() {
                 <button
                   key={node.label}
                   type="button"
+                  onClick={() =>
+                    setHoveredNode((prev) => (prev === node.idx ? null : node.idx))
+                  }
+                  onFocus={() => setHoveredNode(node.idx)}
+                  onBlur={() => setHoveredNode(null)}
                   onMouseEnter={() => setHoveredNode(node.idx)}
                   onMouseLeave={() => setHoveredNode(null)}
                   className={`absolute ${node.pos} px-2.5 py-1 rounded-full bg-[#061314]/95 border text-[9.5px] font-mono-tech transition-all cursor-pointer ${

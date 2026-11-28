@@ -9,35 +9,51 @@ import RentoStack3D from "./RentoStack3D";
 
 export default function FinalCta() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [formError, setFormError] = useState("");
   const [formData, setFormData] = useState({
     nombre: "",
     inmobiliaria: "",
     whatsapp: "",
     ciudad: "",
     propiedades: "25-100",
-    canalActual: "WhatsApp de asesores",
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
+    if (formError) setFormError("");
     setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const buildWhatsappDemoUrl = (data: typeof formData) => {
+    const text = [
+      `Hola! Soy ${data.nombre.trim()} de la inmobiliaria ${data.inmobiliaria.trim()}.`,
+      `WhatsApp de contacto: ${data.whatsapp.trim()}.`,
+      `Zona: ${data.ciudad.trim() || "Argentina"} | Cartera: ${data.propiedades} propiedades.`,
+      "Quiero coordinar una demo en vivo de RentoAI.",
+    ].join("\n");
+    return `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(text)}`;
   };
 
   const handleNext = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.nombre || !formData.inmobiliaria || !formData.whatsapp) {
-      alert("Por favor completá los campos principales para avanzar.");
+    if (
+      !formData.nombre.trim() ||
+      !formData.inmobiliaria.trim() ||
+      !formData.whatsapp.trim()
+    ) {
+      setFormError(
+        "Por favor completá tu nombre, inmobiliaria y WhatsApp para continuar."
+      );
       return;
     }
+    setFormError("");
     trackEvent({ name: "demo_request_started" });
     setStep(2);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
     trackEvent({
       name: "demo_request_submitted",
       properties: {
@@ -45,10 +61,9 @@ export default function FinalCta() {
         interest: "Final CTA Demo",
       },
     });
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setStep(3);
-    }, 700);
+    const url = buildWhatsappDemoUrl(formData);
+    window.open(url, "_blank", "noopener,noreferrer");
+    setStep(3);
   };
 
   const whatsappUrl = `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
@@ -62,7 +77,7 @@ export default function FinalCta() {
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* ================================================================
-            CENTERED STRATA CLOSING STAGE (Matches sec_25.png 1:1)
+            CENTERED STRATA CLOSING STAGE
             Reassembled 4-layer 3D stack floating behind centered headline
            ================================================================ */}
         <div className="relative py-12 sm:py-16 flex flex-col items-center text-center">
@@ -129,15 +144,20 @@ export default function FinalCta() {
             </div>
 
             {step === 1 && (
-              <form onSubmit={handleNext} className="space-y-4 text-xs">
+              <form onSubmit={handleNext} className="space-y-4 text-xs" noValidate>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[10px] font-mono-tech uppercase text-slate-300 mb-1.5">
+                    <label
+                      htmlFor="demo-nombre"
+                      className="block text-[10px] font-mono-tech uppercase text-slate-300 mb-1.5"
+                    >
                       Tu Nombre y Apellido *
                     </label>
                     <input
+                      id="demo-nombre"
                       type="text"
                       name="nombre"
+                      autoComplete="name"
                       required
                       value={formData.nombre}
                       onChange={handleChange}
@@ -147,12 +167,17 @@ export default function FinalCta() {
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-mono-tech uppercase text-slate-300 mb-1.5">
+                    <label
+                      htmlFor="demo-inmobiliaria"
+                      className="block text-[10px] font-mono-tech uppercase text-slate-300 mb-1.5"
+                    >
                       Nombre de la Inmobiliaria *
                     </label>
                     <input
+                      id="demo-inmobiliaria"
                       type="text"
                       name="inmobiliaria"
+                      autoComplete="organization"
                       required
                       value={formData.inmobiliaria}
                       onChange={handleChange}
@@ -162,12 +187,17 @@ export default function FinalCta() {
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-mono-tech uppercase text-slate-300 mb-1.5">
+                    <label
+                      htmlFor="demo-whatsapp"
+                      className="block text-[10px] font-mono-tech uppercase text-slate-300 mb-1.5"
+                    >
                       WhatsApp de Contacto *
                     </label>
                     <input
+                      id="demo-whatsapp"
                       type="tel"
                       name="whatsapp"
+                      autoComplete="tel"
                       required
                       value={formData.whatsapp}
                       onChange={handleChange}
@@ -177,12 +207,17 @@ export default function FinalCta() {
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-mono-tech uppercase text-slate-300 mb-1.5">
+                    <label
+                      htmlFor="demo-ciudad"
+                      className="block text-[10px] font-mono-tech uppercase text-slate-300 mb-1.5"
+                    >
                       Ciudad / Zona
                     </label>
                     <input
+                      id="demo-ciudad"
                       type="text"
                       name="ciudad"
+                      autoComplete="address-level2"
                       value={formData.ciudad}
                       onChange={handleChange}
                       placeholder="Ej. CABA / Zona Norte / Córdoba"
@@ -190,6 +225,15 @@ export default function FinalCta() {
                     />
                   </div>
                 </div>
+
+                {formError && (
+                  <p
+                    role="alert"
+                    className="text-rose-400 text-[11px] font-medium pt-1"
+                  >
+                    {formError}
+                  </p>
+                )}
 
                 <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
                   <span className="text-[10px] font-mono-tech text-slate-400 flex items-center gap-1.5">
@@ -211,10 +255,14 @@ export default function FinalCta() {
             {step === 2 && (
               <form onSubmit={handleSubmit} className="space-y-4 text-xs">
                 <div>
-                  <label className="block text-[10px] font-mono-tech uppercase text-slate-300 mb-1.5">
+                  <label
+                    htmlFor="demo-propiedades"
+                    className="block text-[10px] font-mono-tech uppercase text-slate-300 mb-1.5"
+                  >
                     Propiedades activas en cartera
                   </label>
                   <select
+                    id="demo-propiedades"
                     name="propiedades"
                     value={formData.propiedades}
                     onChange={handleChange}
@@ -230,8 +278,9 @@ export default function FinalCta() {
                 </div>
 
                 <div className="pt-2 text-[11px] text-slate-400 leading-relaxed border-t border-white/[0.06]">
-                  Al enviar autorizás el contacto comercial de BALUMTech para la
-                  demo. Podés ejercer acceso o supresión según Ley 25.326 en{" "}
+                  Al confirmar se abrirá WhatsApp directo con tus datos cargados para
+                  agendar la demo con BALUMTech. Podés ejercer acceso o supresión
+                  según Ley 25.326 en{" "}
                   <Link href="/privacidad" className="text-[#67E8F9] underline">
                     Política de Privacidad
                   </Link>
@@ -249,12 +298,9 @@ export default function FinalCta() {
 
                   <button
                     type="submit"
-                    disabled={isSubmitting}
                     className="strata-pill-primary px-6 py-2.5 text-xs font-medium cursor-pointer"
                   >
-                    <span>
-                      {isSubmitting ? "Enviando..." : "Confirmar Demostración"}
-                    </span>
+                    <span>Confirmar por WhatsApp</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -267,20 +313,17 @@ export default function FinalCta() {
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <h3 className="font-display text-2xl text-white font-semibold">
-                  Solicitud confirmada
+                  Solicitud lista para enviar
                 </h3>
                 <p className="text-xs text-slate-300 max-w-sm mx-auto leading-relaxed">
-                  Gracias, <strong>{formData.nombre}</strong>. Te contactaremos al
-                  WhatsApp indicado dentro de las próximas horas hábiles para
-                  coordinar tu demostración personalizada.
+                  Gracias, <strong>{formData.nombre}</strong>. Abrimos WhatsApp con tu
+                  consulta prellenada para coordinar la demo de{" "}
+                  <strong>{formData.inmobiliaria}</strong> ({formData.propiedades}{" "}
+                  propiedades).
                 </p>
-                <div className="pt-2">
+                <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <a
-                    href={`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
-                      `Hola! Soy ${formData.nombre} de ${formData.inmobiliaria} (${
-                        formData.ciudad || "Argentina"
-                      }). Quiero coordinar una demo de RentoAI.`
-                    )}`}
+                    href={buildWhatsappDemoUrl(formData)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="strata-pill-primary px-6 py-2.5 text-xs font-medium inline-flex items-center gap-2"
@@ -288,6 +331,13 @@ export default function FinalCta() {
                     <MessageCircle className="w-3.5 h-3.5" />
                     <span>Abrir chat directo ({BRAND.whatsappDisplay})</span>
                   </a>
+                  <button
+                    type="button"
+                    onClick={() => setStep(1)}
+                    className="text-[11px] text-slate-400 hover:text-white font-mono-tech cursor-pointer"
+                  >
+                    Editar datos
+                  </button>
                 </div>
               </div>
             )}

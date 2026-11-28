@@ -9,7 +9,7 @@ export default function FooterLegal() {
   )}`;
 
   return (
-    <footer className="bg-[#05070A] text-slate-400 text-xs py-16 border-t border-white/[0.06]">
+    <footer className="bg-[#05070A] text-slate-400 text-xs pt-16 pb-24 sm:pb-20 border-t border-white/[0.06]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Official RentoAI Horizontal Logo + BALUMTech Signature */}
@@ -31,16 +31,16 @@ export default function FooterLegal() {
             </p>
 
             <div className="pt-2 flex items-center gap-3">
-              <div className="relative w-24 h-7 opacity-80">
+              <div className="relative w-28 h-8 opacity-95 bg-white/[0.03] border border-white/10 rounded-lg px-2 py-1">
                 <Image
-                  src="/brand/balum logo.png"
+                  src="/brand/balum-logo.png"
                   alt="BALUMTech"
                   fill
-                  sizes="96px"
-                  className="object-contain object-left"
+                  sizes="112px"
+                  className="object-contain p-1"
                 />
               </div>
-              <span className="text-[10px] font-mono-tech text-slate-500 uppercase tracking-widest">
+              <span className="text-[10px] font-mono-tech text-slate-400 uppercase tracking-widest">
                 By BALUMTech
               </span>
             </div>
@@ -101,7 +101,7 @@ export default function FooterLegal() {
                   Política de Privacidad
                 </Link>
               </li>
-              <li className="pt-2 text-[10px] text-slate-500 font-sans leading-relaxed">
+              <li className="pt-2 text-[10px] text-slate-400 font-sans leading-relaxed">
                 Protección de datos conforme a la{" "}
                 <strong>Ley Nacional Nº 25.326</strong>. Órgano de Control:{" "}
                 <strong>Agencia de Acceso a la Información Pública (AAIP)</strong>.
@@ -131,8 +131,15 @@ export default function FooterLegal() {
                   {BRAND.whatsappDisplay}
                 </a>
               </li>
-              <li className="text-slate-400 font-sans">contacto@rentoai.com.ar</li>
-              <li className="text-slate-500 font-sans">
+              <li>
+                <a
+                  href={`mailto:${BRAND.contactEmail}`}
+                  className="text-slate-300 hover:text-white transition-colors font-sans"
+                >
+                  {BRAND.contactEmail}
+                </a>
+              </li>
+              <li className="text-slate-400 font-sans">
                 {BRAND.location}
               </li>
             </ul>
@@ -140,7 +147,7 @@ export default function FooterLegal() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono-tech text-slate-500">
+        <div className="pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pr-16 sm:pr-20 text-[11px] font-mono-tech text-slate-400">
           <p>
             © 2026 RentoAI. Todos los derechos reservados. Desarrollado por BALUMTech.
           </p>

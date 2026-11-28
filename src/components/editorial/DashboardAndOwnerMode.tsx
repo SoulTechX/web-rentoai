@@ -136,7 +136,7 @@ export default function DashboardAndOwnerMode() {
                     </p>
                     <p className="text-slate-300 leading-relaxed">
                       Ingresaron <strong>4 prospectos calificados &gt; USD 100k</strong> (3 en
-                      Barrio Centro con media USD 135k y 1 en Zona Sur). 2 visitas ya agendadas.
+                      Barrio Norte con promedio de USD 135k y 1 en Núñez). 2 visitas ya agendadas.
                     </p>
                     <div className="pt-2 border-t border-[#00B7D1]/20 flex items-center justify-between text-[10px] text-slate-400">
                       <span>Próximo envío: Lunes 09:00 AM</span>
