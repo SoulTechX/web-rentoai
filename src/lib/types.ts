@@ -24,5 +24,10 @@ export interface PlanItem {
 export interface FaqItem {
   question: string;
   answer: string;
-  category: "General" | "Técnico" | "Legal y Fiscal" | "Comercial";
+  category:
+    | "General"
+    | "Técnico"
+    | "Legal y Fiscal"
+    | "Comercial"
+    | "Privacidad y Datos";
 }

@@ -47,7 +47,7 @@ export default function Hero() {
       code: "GUARDIA NOCTURNA",
       metric: "55%",
       unit: "consultas nocturnas",
-      desc: "Atención continua de 18:00 a 24:00 hs",
+      desc: "Atención continua las 24 horas",
       href: "#problema",
       icon: Moon,
       accent: "text-[#E5A93C]",
@@ -94,19 +94,20 @@ export default function Hero() {
               </div>
 
               <h1 className="font-display text-[44px] sm:text-6xl lg:text-[72px] font-semibold text-white leading-[1.02] tracking-[-0.04em]">
-                Tu inmobiliaria
+                El asistente de IA
                 <br />
-                responde en 4s,
+                para inmobiliarias,
                 <br />
                 <span className="font-serif-accent font-normal text-[#00B7D1] pr-1">
-                  sin perder ventas.
+                  en 4 segundos.
                 </span>
               </h1>
 
               <p className="text-base sm:text-[17px] text-slate-400 font-normal leading-relaxed max-w-xl">
-                RentoAI integra ventas en ARS o USD billete, captación de tasaciones VIP,
-                soporte bajo DNU 70/2023 y cobranzas ARCA en un único recepcionista digital
-                de élite activo las 24 horas en tu WhatsApp oficial.
+                RentoAI es la recepcionista digital con inteligencia artificial desarrollada por
+                BALUMTech para inmobiliarias en Argentina. Atiende en tu WhatsApp oficial las
+                24 horas, califica ventas en ARS o USD billete, alerta tasaciones VIP, gestiona
+                soporte bajo el DNU 70/2023 y emite facturas ante ARCA.
               </p>
 
               <div className="pt-2 flex flex-wrap items-center gap-4">

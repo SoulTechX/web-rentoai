@@ -231,4 +231,11 @@ export const FAQS: FaqItem[] = [
     answer:
       "Gracias al Escudo Financiero desarrollado por BALUMTech, RentoAI compacta respuestas, filtra mensajes vacíos y aprovecha la ventana gratuita de 24 horas de Meta. Para una inmobiliaria con volumen estándar, el costo mensual de la API oscila entre USD $3 y USD $12 al mes.",
   },
+  {
+    category: "Privacidad y Datos",
+    question:
+      "¿Cómo garantiza RentoAI el cumplimiento de la Ley 25.326 de Protección de Datos Personales y AAIP?",
+    answer:
+      "RentoAI opera bajo Privacidad por Diseño conforme a la Ley Nacional Nº 25.326 y su órgano de control AAIP. El 100% de los contactos recabados por WhatsApp pertenece exclusivamente a tu inmobiliaria y se aloja en base corporativa cifrada (Art. 9). Además contempla flujos de atención para derechos ARCO: acceso en menos de 10 días corridos y rectificación o supresión en 5 días hábiles.",
+  },
 ];

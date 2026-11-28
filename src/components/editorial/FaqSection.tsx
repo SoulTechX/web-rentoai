@@ -4,17 +4,6 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { FAQS } from "@/lib/constants";
 
-const EXTENDED_FAQS = [
-  ...FAQS,
-  {
-    category: "Privacidad y Datos",
-    question:
-      "¿Cómo garantiza RentoAI el cumplimiento de la Ley 25.326 de Protección de Datos Personales y AAIP?",
-    answer:
-      "RentoAI opera bajo Privacidad por Diseño conforme a la Ley Nacional Nº 25.326 y su órgano de control AAIP. El 100% de los contactos recabados por WhatsApp pertenece exclusivamente a tu inmobiliaria y se aloja en base corporativa cifrada (Art. 9). Además contempla flujos de atención para derechos ARCO: acceso en menos de 10 días corridos y rectificación o supresión en 5 días hábiles.",
-  },
-];
-
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [selectedCategory, setSelectedCategory] = useState<string>("Todas");
@@ -30,8 +19,8 @@ export default function FaqSection() {
 
   const filteredFaqs =
     selectedCategory === "Todas"
-      ? EXTENDED_FAQS
-      : EXTENDED_FAQS.filter((f) => f.category === selectedCategory);
+      ? FAQS
+      : FAQS.filter((f) => f.category === selectedCategory);
 
   const toggle = (idx: number) => {
     setOpenIndex(openIndex === idx ? null : idx);
@@ -49,9 +38,9 @@ export default function FaqSection() {
             PREGUNTAS FRECUENTES
           </span>
           <h2 className="font-display text-3xl sm:text-5xl text-white font-semibold leading-[1.06] tracking-[-0.035em]">
-            Todo claro antes de{" "}
+            Preguntas frecuentes sobre{" "}
             <span className="font-serif-accent font-normal text-[#00B7D1]">
-              implementar.
+              RentoAI para inmobiliarias.
             </span>
           </h2>
           <p className="text-sm sm:text-base text-slate-400 max-w-xl mx-auto leading-relaxed">
@@ -93,33 +82,35 @@ export default function FaqSection() {
                   isOpen ? "border-[#00B7D1]/45" : ""
                 }`}
               >
-                <button
-                  type="button"
-                  onClick={() => toggle(idx)}
-                  className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4"
-                  aria-expanded={isOpen}
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                    <span className="text-[9.5px] font-mono-tech uppercase text-[#67E8F9] px-2.5 py-0.5 rounded-full bg-[#00B7D1]/15 border border-[#00B7D1]/30 w-fit shrink-0">
-                      {faq.category}
-                    </span>
-                    <span className="text-sm sm:text-base font-display text-white font-medium">
-                      {faq.question}
-                    </span>
-                  </div>
-                  <div
-                    className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 border transition-transform duration-300 ${
-                      isOpen
-                        ? "bg-[#00B7D1]/20 border-[#00B7D1]/60 text-[#67E8F9] rotate-180"
-                        : "bg-white/[0.04] border-white/10 text-slate-400"
-                    }`}
-                    style={{
-                      transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
-                    }}
+                <h3 className="m-0">
+                  <button
+                    type="button"
+                    onClick={() => toggle(idx)}
+                    className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4"
+                    aria-expanded={isOpen}
                   >
-                    <ChevronDown className="w-4 h-4" />
-                  </div>
-                </button>
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                      <span className="text-[9.5px] font-mono-tech uppercase text-[#67E8F9] px-2.5 py-0.5 rounded-full bg-[#00B7D1]/15 border border-[#00B7D1]/30 w-fit shrink-0">
+                        {faq.category}
+                      </span>
+                      <span className="text-sm sm:text-base font-display text-white font-medium">
+                        {faq.question}
+                      </span>
+                    </div>
+                    <div
+                      className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 border transition-transform duration-300 ${
+                        isOpen
+                          ? "bg-[#00B7D1]/20 border-[#00B7D1]/60 text-[#67E8F9] rotate-180"
+                          : "bg-white/[0.04] border-white/10 text-slate-400"
+                      }`}
+                      style={{
+                        transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+                      }}
+                    >
+                      <ChevronDown className="w-4 h-4" />
+                    </div>
+                  </button>
+                </h3>
 
                 <div
                   className={`grid transition-all duration-300 ${

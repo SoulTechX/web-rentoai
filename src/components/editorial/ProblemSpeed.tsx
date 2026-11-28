@@ -152,9 +152,9 @@ export default function ProblemSpeed() {
               DIAGNÓSTICO DE MERCADO INMOBILIARIO
             </span>
             <h2 className="font-display text-3xl sm:text-5xl text-white font-semibold leading-[1.06] tracking-[-0.035em]">
-              La velocidad de respuesta decide quién{" "}
+              Cómo la velocidad de respuesta define quién{" "}
               <span className="font-serif-accent font-normal text-[#00B7D1]">
-                cierra la operación.
+                cierra la operación inmobiliaria.
               </span>
             </h2>
             <p className="text-base text-slate-400 leading-relaxed">
@@ -489,7 +489,7 @@ export default function ProblemSpeed() {
 
             <div className="strata-vault-card p-6 sm:p-8 space-y-2.5 border-[#00B7D1]/30">
               <span className="text-[10px] font-mono-tech uppercase tracking-widest text-[#00B7D1] block">
-                CON RENTOAI · RECEPCIONISTA DE ÉLITE 24/7
+                CON RENTOAI · RECEPCIONISTA DE IA 24/7
               </span>
               <h3 className="font-display text-lg text-white font-medium">
                 Respuesta a las 22:30:03 y alerta VIP al martillero

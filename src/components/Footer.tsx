@@ -35,7 +35,7 @@ export default function Footer() {
             </div>
 
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
-              Centro de Comando Operativo y Recepcionista Digital de Élite para Inmobiliarias.
+              Centro de Comando Operativo y Recepcionista Digital con IA para Inmobiliarias.
               Atención inteligente 24/7 en menos de 4 segundos por WhatsApp, Instagram y Facebook.
             </p>
 

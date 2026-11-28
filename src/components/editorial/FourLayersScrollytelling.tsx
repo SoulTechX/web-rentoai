@@ -209,9 +209,9 @@ export default function FourLayersScrollytelling() {
           </div>
 
           <h2 className="font-display text-3xl sm:text-5xl text-white font-semibold leading-[1.06] tracking-[-0.035em]">
-            Un solo núcleo agéntico,{" "}
+            Qué resuelve RentoAI:{" "}
             <span className="font-serif-accent font-normal text-[#00B7D1]">
-              cuatro áreas resueltas.
+              cuatro áreas inmobiliarias en un núcleo.
             </span>
           </h2>
           <p className="text-base text-slate-400 leading-relaxed">

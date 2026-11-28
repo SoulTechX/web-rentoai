@@ -25,7 +25,7 @@ export default function FooterLegal() {
             </div>
 
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              Recepcionista Digital de Élite y Centro de Comando Operativo 24/7 por
+              Recepcionista Digital con IA y Centro de Comando Operativo 24/7 por
               WhatsApp para inmobiliarias de Argentina y LATAM. Calificación comercial,
               soporte DNU 70/2023, ARCA y Modo Dueño.
             </p>

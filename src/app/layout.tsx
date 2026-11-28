@@ -6,6 +6,7 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import "./globals.css";
+import { FAQS } from "@/lib/constants";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -19,13 +20,14 @@ const instrumentSerif = Instrument_Serif({
   variable: "--font-serif",
   display: "swap",
   weight: "400",
-  style: ["normal", "italic"],
+  style: ["italic"],
 });
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
+  weight: ["400", "500", "600"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -37,16 +39,16 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.rentoai.com.ar"),
-  title: "RentoAI | Recepcionista de IA y Centro de Comando 24/7",
+  title: "RentoAI | Asistente de IA para Inmobiliarias en WhatsApp 24/7",
   description:
-    "Atención 24/7 por WhatsApp, calificación de prospectos, soporte DNU 70/2023, ARCA y Modo Dueño. Desarrollado para inmobiliarias por BALUMTech.",
+    "Asistente de IA 24/7 por WhatsApp para inmobiliarias en Argentina: calificación ARS/USD billete, soporte DNU 70/2023, cobranzas ARCA y Modo Dueño.",
   alternates: {
     canonical: "https://www.rentoai.com.ar",
   },
   openGraph: {
-    title: "RentoAI | Recepcionista de IA y Centro de Comando 24/7",
+    title: "RentoAI | Asistente de IA para Inmobiliarias en WhatsApp 24/7",
     description:
-      "Tu inmobiliaria responde en menos de 4 segundos las 24 hs. Ventas ARS/USD billete, soporte DNU 70/2023, cobranzas ARCA y Modo Dueño.",
+      "Atención inmobiliaria en menos de 4 segundos las 24 hs. Ventas ARS/USD billete, tasaciones VIP, soporte DNU 70/2023, ARCA y Modo Dueño.",
     url: "https://www.rentoai.com.ar",
     siteName: "RentoAI by BALUMTech",
     locale: "es_AR",
@@ -62,9 +64,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "RentoAI | Recepcionista de IA y Centro de Comando 24/7",
+    title: "RentoAI | Asistente de IA para Inmobiliarias en WhatsApp 24/7",
     description:
-      "Tu inmobiliaria responde en menos de 4 segundos las 24 hs. Ventas ARS/USD billete, soporte DNU 70/2023, cobranzas ARCA y Modo Dueño.",
+      "Atención inmobiliaria en menos de 4 segundos las 24 hs. Ventas ARS/USD billete, soporte DNU 70/2023, cobranzas ARCA y Modo Dueño.",
     images: ["/brand/rentoai-logo-transparent.png"],
   },
   icons: {
@@ -79,10 +81,15 @@ const jsonLd = {
       "@type": "SoftwareApplication",
       "@id": "https://www.rentoai.com.ar/#software",
       name: "RentoAI",
-      operatingSystem: "All (Cloud/WhatsApp)",
+      operatingSystem: "WhatsApp Cloud API, Web",
       applicationCategory: "BusinessApplication",
+      inLanguage: "es-AR",
+      areaServed: {
+        "@type": "Country",
+        name: "Argentina",
+      },
       description:
-        "Recepcionista digital de Inteligencia Artificial para inmobiliarias en Argentina: atención 24/7 por WhatsApp, calificación de prospectos, soporte DNU 70/2023, facturación ARCA y Modo Dueño.",
+        "Asistente de inteligencia artificial y recepcionista digital 24/7 por WhatsApp para inmobiliarias en Argentina: calificación de prospectos en ARS/USD billete, tasaciones VIP, soporte DNU 70/2023, facturación CAE ante ARCA y Modo Dueño.",
       url: "https://www.rentoai.com.ar",
       author: {
         "@type": "Organization",
@@ -108,6 +115,30 @@ const jsonLd = {
         name: "BALUMTech",
         url: "https://balumtech.site",
       },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.rentoai.com.ar/#faq",
+      mainEntity: FAQS.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.rentoai.com.ar/#breadcrumb",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Inicio",
+          item: "https://www.rentoai.com.ar/",
+        },
+      ],
     },
   ],
 };

@@ -99,7 +99,7 @@ export default function HeroSection() {
 
           {/* Subtitle */}
           <p className="mt-6 text-base sm:text-lg md:text-xl text-slate-300 max-w-3xl leading-relaxed">
-            El recepcionista digital de élite que transforma tu canal de WhatsApp en un{" "}
+            La recepcionista digital con inteligencia artificial que transforma tu canal de WhatsApp en un{" "}
             <strong className="text-white font-semibold">prisma operativo silencioso</strong>.
             Filtra el ruido administrativo, detecta negociaciones en{" "}
             <span className="text-cyan-300 font-medium">USD billete</span> y despacha alertas prioritarias

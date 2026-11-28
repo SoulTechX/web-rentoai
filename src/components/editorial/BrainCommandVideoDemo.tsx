@@ -19,7 +19,7 @@ export default function BrainCommandVideoDemo() {
   // Phase 3 (13s - 18s): Flujo 2: Soporte y Escudo DNU 70/2023
   // Phase 4 (18s - 23s): Flujo 3: Administración y Facturas ARCA
   // Phase 5 (23s - 28s): Flujo 4: Modo Dueño (/datos)
-  // Phase 6 (28s - 34s): Cierre: Recepcionista de Élite y Centro de Comando 24/7
+  // Phase 6 (28s - 34s): Cierre: Recepcionista con IA y Centro de Comando 24/7
 
   useEffect(() => {
     if (!isPlaying) {
@@ -348,11 +348,11 @@ export default function BrainCommandVideoDemo() {
                 </div>
                 <div className="space-y-2">
                   <h3 className="font-editorial text-3xl sm:text-4xl text-white font-normal">
-                    Recepcionista Digital de Élite
+                    Recepcionista Digital con IA
                   </h3>
-                  <h4 className="font-mono-tech text-sm sm:text-base text-[#00B7D1] font-bold uppercase tracking-wider">
+                  <p className="font-mono-tech text-sm sm:text-base text-[#00B7D1] font-bold uppercase tracking-wider">
                     Centro de Comando Operativo 24/7 para Inmobiliarias
-                  </h4>
+                  </p>
                   <p className="text-xs font-mono-tech text-slate-400 max-w-md mx-auto pt-2">
                     Arquitectura Agéntica Multicapa · Desarrollado por BALUMTech
                   </p>

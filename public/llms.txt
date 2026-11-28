@@ -1,0 +1,22 @@
+# RentoAI
+
+> Asistente de inteligencia artificial y recepcionista digital 24/7 por WhatsApp para inmobiliarias en Argentina, desarrollado por BALUMTech. Responde en menos de 4 segundos sobre la línea oficial de WhatsApp Cloud API de la agencia, califica operaciones en ARS y USD billete, deriva tasaciones VIP, opera soporte edilicio bajo el DNU 70/2023, procesa cobranzas por OCR con facturación CAE oficial ante ARCA y responde consultas ejecutivas de dirección (/datos).
+
+## Sitio Oficial y Secciones
+- [Inicio — RentoAI para Inmobiliarias](https://www.rentoai.com.ar/): Vista general de las 4 capas agénticas, tiempos de respuesta y planes comerciales.
+- [Diagnóstico de Velocidad](https://www.rentoai.com.ar/#problema): Impacto del tiempo de respuesta (< 4s vs +24 hs) en la retención de tasaciones y prospectos inmobiliarios.
+- [Las 4 Capas del Núcleo RentoAI](https://www.rentoai.com.ar/#capas): Ventas & RENTO Match, Soporte DNU 70/2023, Cobranzas OCR & ARCA (CAE) y Modo Dueño.
+- [Simulador de WhatsApp en Vivo](https://www.rentoai.com.ar/#simulador): Criterios reales de calificación por moneda, tasación VIP, lista de espera activa, anti-negaciones y urgencias técnicas.
+- [Planes y Setup Llave en Mano](https://www.rentoai.com.ar/#planes): Plan Comercial Omnicanal y Plan Inmobiliaria Total con implementación en 15 días.
+- [Preguntas Frecuentes](https://www.rentoai.com.ar/#faq): Costos de Meta Cloud API (USD $3–$12/mes estimado con Escudo Financiero), conservación del número actual, DNU 70/2023, ARCA y Ley 25.326.
+
+## Capacidades Operativas Clave
+- **Ventas y Tasaciones VIP:** Respuesta con voseo rioplatense natural, tolerancia comercial (+10% en presupuesto), diferenciación estricta ARS vs. USD billete, alerta prioritaria al martillero matriculado y lista de espera inteligente **RENTO Match** cuando no hay stock exacto.
+- **Soporte Técnico & DNU 70/2023:** Clasificación de urgencias e incidencias edilicias con visión artificial sobre fotos enviadas por inquilinos, sin emitir recomendaciones riesgosas ni asesoramiento legal casero.
+- **Cobranzas OCR & Facturación ARCA:** Lectura de comprobantes de transferencia y expensas con validación en 1 clic para emitir facturas con CAE oficial ante ARCA (ex AFIP) y enviar el PDF por WhatsApp.
+- **Modo Dueño (`/datos`):** Consultas directas en lenguaje natural o audio por WhatsApp sobre métricas del catálogo y prospectos mediante motor Text-to-SQL en modo solo lectura (Zero-SQL-Injection) y reporte semanal automático los lunes a las 09:00 AM.
+
+## Marco Legal y Contacto
+- [Términos y Condiciones](https://www.rentoai.com.ar/terminos): Alcance del servicio, marco normativo DNU 70/2023, integración ARCA y propiedad exclusiva de datos por la inmobiliaria.
+- [Política de Privacidad (Ley 25.326 / AAIP)](https://www.rentoai.com.ar/privacidad): Cumplimiento de la Ley Nacional Nº 25.326, derechos ARCO y Memoria Transaccional Aislada de 72 horas.
+- Contacto comercial: contacto@rentoai.com.ar · WhatsApp +54 9 297 416-7733 · Sarmiento, Chubut, Argentina.

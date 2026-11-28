@@ -266,9 +266,9 @@ export default function FinalCta() {
                 <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <h4 className="font-display text-2xl text-white font-semibold">
+                <h3 className="font-display text-2xl text-white font-semibold">
                   Solicitud confirmada
-                </h4>
+                </h3>
                 <p className="text-xs text-slate-300 max-w-sm mx-auto leading-relaxed">
                   Gracias, <strong>{formData.nombre}</strong>. Te contactaremos al
                   WhatsApp indicado dentro de las próximas horas hábiles para

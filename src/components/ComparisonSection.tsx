@@ -45,7 +45,7 @@ export default function ComparisonSection() {
         <div className="max-w-3xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/70 border border-cyan-500/40 text-cyan-300 text-xs font-mono mb-4">
             <Zap className="w-3.5 h-3.5 text-cyan-400" />
-            <span>DIFERENCIAL DE ÉLITE</span>
+            <span>DIFERENCIAL OPERATIVO</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-['Space_Grotesk'] font-bold text-white tracking-tight">
